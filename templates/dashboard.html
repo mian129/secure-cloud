@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Analytics Dashboard</h1>
+
+    <a href="/upload">Upload New Log File</a>
+    <a href="/logout">Logout</a>
+
+    <hr>
+
+    {% if results %}
+
+    <table>
+
+        <tr>
+            <th>Metric</th>
+            <th>Count</th>
+        </tr>
+
+        {% for key, value in results.items() %}
+
+        <tr>
+            <td>{{ key }}</td>
+            <td>{{ value }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No analytics available.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
